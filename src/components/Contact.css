@@ -1,0 +1,105 @@
+/* ─── Contact Section ────────────────────────────────────────── */
+.contact {
+  background: var(--prussian-blue);
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient echo from hero for visual continuity */
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, rgba(27, 198, 180, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact__inner {
+  max-width: 700px;
+}
+
+.contact__label {
+  color: var(--ocean-mist);
+}
+
+.contact__heading {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.75rem;
+}
+
+.contact__intro {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(228, 220, 207, 0.65);
+  margin-bottom: 2.75rem;
+  max-width: 520px;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.contact__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact__btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.85rem 1.75rem;
+  border-radius: 6px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+  white-space: nowrap;
+}
+
+.contact__btn--primary {
+  background: var(--vibrant-coral);
+  color: var(--white);
+}
+
+.contact__btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(255, 111, 97, 0.4);
+  background: #ff5a4a;
+}
+
+.contact__btn--ghost {
+  background: transparent;
+  color: rgba(228, 220, 207, 0.7);
+  border: 1px solid rgba(228, 220, 207, 0.2);
+}
+
+.contact__btn--ghost:hover {
+  color: var(--white);
+  border-color: rgba(228, 220, 207, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact {
+    padding: var(--section-padding-mobile);
+  }
+
+  .contact__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
